@@ -13,6 +13,7 @@ $('submit').addEventListener('click', async () => {
   document.body.style.backgroundImage = `url("${image.base64}")`;
   $('image').src = image.base64;
   $('download').href = image.base64;
+  $('download').download = image.filename;
   $('base64').value = image.base64;
   $('result').hidden = false;
 });
