@@ -10,7 +10,7 @@ html, body {
 
 body {
   background-color: #333333;
-  background-image: url("/assets/images/bg.png");
+  background-image: url("../images/bg.png");
 }
 
 * {
