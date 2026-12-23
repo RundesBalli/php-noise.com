@@ -46,10 +46,6 @@
           <div class="col-s-12 col-l-6"><input type="number" min="1" max="20" step="1" id="tileSize" placeholder="Tilesize in px (1-20), default: 7"></div>
         </div>
         <div class="row">
-          <div class="col-s-12 col-l-6">Borderwidth in px (0-15)</div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0" max="15" step="1" id="borderWidth" placeholder="Borderwidth (grid) in px (0-15), default: 0"></div>
-        </div>
-        <div class="row">
           <div class="col-s-12 col-l-6">Color calculation mode</div>
           <div class="col-s-12 col-l-6"><input type="radio" id="mode-b" name="mode" value="brightness" checked="checked"><label for="mode-b">Brightness¹ <span class="note">(more shades of your color)</span></label><br><input type="radio" id="mode-a" name="mode" value="around"><label for="mode-a">Around <span class="note">(more colorful)</span></label></div>
         </div>
@@ -83,7 +79,7 @@
       <section>
         <h3>API</h3>
         <div class="row center">
-          <div class="col-s-12 col-l-12 code note">https://php-noise.com/noise.php?r=${r}&g=${g}&b=${b}&tiles=${tiles}&tileSize=${tileSize}&borderWidth=${borderWidth}&mode=${mode}</div>
+          <div class="col-s-12 col-l-12 code note">https://php-noise.com/noise.php?r=${r}&g=${g}&b=${b}&tiles=${tiles}&tileSize=${tileSize}&mode=${mode}</div>
           <div class="col-s-12 col-l-12 code note">https://php-noise.com/noise.php?hex=${hex}&base64</div>
           <div class="col-s-12 col-l-12 note">or provide the <a href="/noise.php?help" target="_blank" class="code">help</a> parameter via <span class="code">GET</span> to see all options</div>
         </div>
