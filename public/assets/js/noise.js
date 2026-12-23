@@ -14,6 +14,20 @@ form.color.forEach((radio) => radio.addEventListener('change', showColorFields))
 showColorFields();
 
 /**
+ * Keep the color picker and the HEX field in sync. The color picker only accepts 6 digits with a leading hash.
+ */
+$('picker').addEventListener('input', () => {
+  $('hex').value = $('picker').value;
+});
+$('hex').addEventListener('input', () => {
+  if(!$('hex').validity.valid) {
+    return;
+  }
+  const digits = $('hex').value.replace('#', '');
+  $('picker').value = '#' + (digits.length === 3 ? digits.replace(/./g, '$&$&') : digits);
+});
+
+/**
  * Request the image and show it. The browser only fires this event if all fields are valid.
  */
 form.addEventListener('submit', async (event) => {
