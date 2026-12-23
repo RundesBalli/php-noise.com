@@ -190,16 +190,12 @@ section .row:not(:last-child) {
   .col-l-12 {width: 100%;}
 }
 
-#download, #base64 {
-  display: none;
-}
-
-#downloadImage {
+#image {
   border: 1px solid #333333;
   max-width: 100%;
 }
 
-#base64String {
+#base64 {
   width: 100%;
   height: 150px;
   background-color: transparent;
