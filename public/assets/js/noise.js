@@ -9,6 +9,7 @@ const form = $('form');
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   $('error').textContent = '';
+  $('status').textContent = '';
   $('submit').disabled = true;
 
   try {
@@ -30,4 +31,17 @@ form.addEventListener('submit', async (event) => {
   }
 
   $('submit').disabled = false;
+});
+
+/**
+ * Copy the base64 string. If the browser doesn't allow it, the text is selected for copying it manually.
+ */
+$('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText($('base64').value);
+    $('status').textContent = 'Base64 string copied.';
+  } catch(error) {
+    $('base64').select();
+    $('status').textContent = 'Copying was blocked. The text is selected, press Ctrl+C or Cmd+C to copy it.';
+  }
 });
