@@ -202,3 +202,13 @@ form .row:not(:last-child) {
   border: 1px solid #333333;
   padding: 10px;
 }
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset:disabled {
+  display: none;
+}

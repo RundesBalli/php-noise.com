@@ -4,6 +4,16 @@ const $ = (id) => document.getElementById(id);
 const form = $('form');
 
 /**
+ * Show only the fields of the selected color type. Disabled fields are neither checked nor sent by the browser.
+ */
+const showColorFields = () => {
+  $('color-hex').disabled = form.color.value !== 'hex';
+  $('color-rgb').disabled = form.color.value !== 'rgb';
+};
+form.color.forEach((radio) => radio.addEventListener('change', showColorFields));
+showColorFields();
+
+/**
  * Request the image and show it. The browser only fires this event if all fields are valid.
  */
 form.addEventListener('submit', async (event) => {
@@ -14,6 +24,7 @@ form.addEventListener('submit', async (event) => {
 
   try {
     const parameters = new URLSearchParams(new FormData(form));
+    parameters.delete('color');
     const response = await fetch(form.action + '?' + parameters);
     if(!response.ok) {
       throw new Error('HTTP ' + response.status);
