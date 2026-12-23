@@ -110,7 +110,7 @@ input:not([type=radio]), button {
   box-shadow: 5px 5px 15px 5px #333333;
 }
 
-section .row:not(:last-child) {
+form .row:not(:last-child) {
   border-bottom: 1px solid rgba(51, 51, 51, 0.3); /* #333333 */
 }
 

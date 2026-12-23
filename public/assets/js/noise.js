@@ -1,18 +1,19 @@
 'use strict';
 
 const $ = (id) => document.getElementById(id);
+const form = $('form');
 
 /**
- * Request the image and show it.
+ * Request the image and show it. The browser only fires this event if all fields are valid.
  */
-$('submit').addEventListener('click', async () => {
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
   $('error').textContent = '';
   $('submit').disabled = true;
 
   try {
-    const parameters = new URLSearchParams();
-    ['r', 'g', 'b', 'hex', 'tiles', 'tileSize', 'multi', 'steps'].forEach((id) => parameters.set(id, $(id).value));
-    const response = await fetch('noise.php?' + parameters);
+    const parameters = new URLSearchParams(new FormData(form));
+    const response = await fetch(form.action + '?' + parameters);
     if(!response.ok) {
       throw new Error('HTTP ' + response.status);
     }

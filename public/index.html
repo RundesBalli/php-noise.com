@@ -19,45 +19,45 @@
       <div class="row center">
         <div class="col-s-12 col-l-12">PHP-Noise is a free and Open Source <span class="italic">«Noise Background Image»</span> generator which allows you to create your very own background images. Fill in the form below to customize the parameters, or leave the fields blank to create a random image.</div>
       </div>
-      <section>
+      <form id="form" action="noise.php" method="get">
         <h2>Parameters</h2>
         <div class="row">
           <div class="col-s-12 col-l-6">Red</div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0" max="255" step="1" id="r" placeholder="Red (0-255), default: Random"></div>
+          <div class="col-s-12 col-l-6"><input type="number" min="0" max="255" step="1" id="r" name="r" placeholder="Red (0-255), default: Random"></div>
         </div>
         <div class="row">
           <div class="col-s-12 col-l-6">Green</div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0" max="255" step="1" id="g" placeholder="Green (0-255), default: Random"></div>
+          <div class="col-s-12 col-l-6"><input type="number" min="0" max="255" step="1" id="g" name="g" placeholder="Green (0-255), default: Random"></div>
         </div>
         <div class="row">
           <div class="col-s-12 col-l-6">Blue</div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0" max="255" step="1" id="b" placeholder="Blue (0-255), default: Random"></div>
+          <div class="col-s-12 col-l-6"><input type="number" min="0" max="255" step="1" id="b" name="b" placeholder="Blue (0-255), default: Random"></div>
         </div>
         <div class="row">
-          <div class="col-s-12 col-l-6">HEX <span class="note">without #</span><br><span class="note">either RGB or HEX, not both</span></div>
-          <div class="col-s-12 col-l-6"><input type="text" id="hex" placeholder="HEX (000000-FFFFFF), default: None, RGB above" pattern="(?:(?:[0-9a-fA-F]{2}){3}|(?:[0-9a-fA-F]){3})"></div>
+          <div class="col-s-12 col-l-6">HEX<br><span class="note">either RGB or HEX, not both</span></div>
+          <div class="col-s-12 col-l-6"><input type="text" id="hex" name="hex" placeholder="HEX (000000-FFFFFF), default: None, RGB above" pattern="#?([0-9a-fA-F]{6}|[0-9a-fA-F]{3})" title="3 or 6 digits, for example #40828c"></div>
         </div>
         <div class="row">
           <div class="col-s-12 col-l-6">Number of Tiles (1-50)</div>
-          <div class="col-s-12 col-l-6"><input type="number" min="1" max="50" step="1" id="tiles" placeholder="Number of tiles (1-50), default: 50"></div>
+          <div class="col-s-12 col-l-6"><input type="number" min="1" max="50" step="1" id="tiles" name="tiles" placeholder="Number of tiles (1-50), default: 50"></div>
         </div>
         <div class="row">
           <div class="col-s-12 col-l-6">Tilesize in px (1-20)</div>
-          <div class="col-s-12 col-l-6"><input type="number" min="1" max="20" step="1" id="tileSize" placeholder="Tilesize in px (1-20), default: 7"></div>
+          <div class="col-s-12 col-l-6"><input type="number" min="1" max="20" step="1" id="tileSize" name="tileSize" placeholder="Tilesize in px (1-20), default: 7"></div>
         </div>
         <div class="row">
-          <div class="col-s-12 col-l-6">Brightness multiplicator<br><span class="note">Percentage spacing between colors</span></div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0.1" step="0.1" id="multi" placeholder="Brightness multiplicator (min: 0.1), default: 1.5"></div>
+          <div class="col-s-12 col-l-6">Brightness multiplicator<br><span class="note">Higher values make the noise stronger</span></div>
+          <div class="col-s-12 col-l-6"><input type="number" min="0.1" max="20" step="0.1" id="multi" name="multi" placeholder="Brightness multiplicator (0.1-20), default: 1.5"></div>
         </div>
         <div class="row">
           <div class="col-s-12 col-l-6">Brightness steps<br><span class="note">Colors above and below the reference color</span></div>
-          <div class="col-s-12 col-l-6"><input type="number" min="1" max="50" step="1" id="steps" placeholder="Brightness steps (1-50), default: 5"></div>
+          <div class="col-s-12 col-l-6"><input type="number" min="1" max="50" step="1" id="steps" name="steps" placeholder="Brightness steps (1-50), default: 5"></div>
         </div>
         <div class="row">
           <div class="col-s-0 col-l-6"></div>
-          <div class="col-s-12 col-l-6"><button type="button" id="submit">Noise!</button><p id="error" role="alert"></p></div>
+          <div class="col-s-12 col-l-6"><button type="submit" id="submit">Noise!</button><p id="error" role="alert"></p></div>
         </div>
-      </section>
+      </form>
       <section id="result" hidden>
         <h2>Download</h2>
         <div class="row center">
