@@ -274,7 +274,6 @@ table {
   width: 100%;
   margin-bottom: calc(2 * var(--tile));
   border-collapse: collapse;
-  font-size: 0.8rem;
 }
 
 th, td {
@@ -286,12 +285,13 @@ th, td {
 
 code, pre {
   font-family: monospace;
-  font-size: 0.8rem;
+  font-size: 1em;
 }
 
 pre {
   margin: 0 0 calc(2 * var(--tile));
   padding: 10px;
+  font-size: 0.8rem;
   background: #eeeeee;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
