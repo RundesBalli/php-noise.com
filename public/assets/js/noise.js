@@ -72,6 +72,7 @@ form.addEventListener('submit', async (event) => {
     $('base64').value = image.base64;
     $('result').hidden = false;
     $('created').textContent = 'Image created.';
+    $('result').scrollIntoView({block: 'nearest'});
   } catch(error) {
     console.error(error);
     $('error').textContent = 'The image could not be created. Check your connection and try again.';

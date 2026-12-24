@@ -82,6 +82,13 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+/* Scroll smoothly, unless the visitor prefers less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 :focus-visible {
   outline: 3px solid var(--link);
   outline-offset: 2px;
@@ -213,6 +220,7 @@ button[aria-disabled] {
 /* Result */
 section {
   margin-top: calc(4 * var(--tile));
+  scroll-margin: calc(2 * var(--tile));
 }
 
 h2 {
