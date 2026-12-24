@@ -120,7 +120,7 @@ form > fieldset > legend {
 
 .fields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(133px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(8.3rem, 100%), 1fr));
   gap: calc(2 * var(--tile));
 }
 
@@ -286,6 +286,7 @@ th, td {
 code, pre {
   font-family: monospace;
   font-size: 1em;
+  overflow-wrap: break-word;
 }
 
 pre {
@@ -326,7 +327,8 @@ footer :focus-visible {
   outline-color: #ffffff;
 }
 
-@media (max-width: 500px) {
+/* em in media queries is the font size of the browser, so a larger font switches to the narrow layout earlier. */
+@media (max-width: 31em) {
   main {
     width: calc(100% - 4 * var(--tile));
     margin: calc(6 * var(--tile)) auto;
@@ -339,5 +341,11 @@ footer :focus-visible {
 
   #color-rgb small {
     display: block;
+  }
+}
+
+@media (max-width: 18em) {
+  #color-rgb, .image {
+    grid-template-columns: 1fr;
   }
 }
