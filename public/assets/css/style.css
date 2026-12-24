@@ -274,6 +274,7 @@ table {
   width: 100%;
   margin-bottom: calc(2 * var(--tile));
   border-collapse: collapse;
+  font-size: 0.9rem;
 }
 
 th, td {
