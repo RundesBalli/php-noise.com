@@ -53,6 +53,7 @@ form.addEventListener('submit', async (event) => {
     return;
   }
   $('error').textContent = '';
+  $('created').textContent = '';
   $('status').textContent = '';
   $('submit').setAttribute('aria-disabled', 'true');
 
@@ -70,6 +71,7 @@ form.addEventListener('submit', async (event) => {
     $('download').download = image.filename;
     $('base64').value = image.base64;
     $('result').hidden = false;
+    $('created').textContent = 'Image created.';
   } catch(error) {
     console.error(error);
     $('error').textContent = 'The image could not be created. Check your connection and try again.';
