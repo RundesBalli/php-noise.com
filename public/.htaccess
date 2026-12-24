@@ -3,15 +3,23 @@ IndexIgnore *
 
 # Add some security headers
 Header set X-Frame-Options DENY
-Header set X-XSS-Protection "1; mode=block"
-Header set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 Header set X-Content-Type-Options nosniff
+Header set Referrer-Policy strict-origin-when-cross-origin
 Header set Strict-Transport-Security "max-age=31536000" env=HTTPS
 
-# Enable CORS
-Header set Access-Control-Allow-Origin "*"
+# The API may be used by other websites
+<Files "noise.php">
+  Header set Access-Control-Allow-Origin "*"
+</Files>
 
-# Cache Control
-<FilesMatch "\.(jpg|jpeg|png|gif|html|js|css|eot|svg|ttf|woff|woff2)$">
+# Keep the page for 10 minutes, the images for one hour and the font for one day
+<FilesMatch "\.(html|js|css)$">
+  Header set Cache-Control "max-age=600, public"
+</FilesMatch>
+<FilesMatch "\.png$">
   Header set Cache-Control "max-age=3600, public"
+</FilesMatch>
+<FilesMatch "\.woff2$">
+  Header set Cache-Control "max-age=86400, public"
 </FilesMatch>

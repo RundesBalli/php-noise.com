@@ -1,97 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Noise Background Image Generator</title>
     <meta charset="utf-8">
-    <meta name="description" content="PHP-Noise is a free and Open Source «Noise Background Image» generator which allows you to create your very own background images."/>
-    <meta name="robots" content="index, follow"/>
-    <meta name="keywords" content="php, noise, image, images, generator, background-image, background, php-gd"/>
-    <meta name="author" content="RundesBalli"/>
-    <meta name="revisit-after" content="3 days"/>
-    <link href="/assets/css/style.css" rel="stylesheet">
-    <link rel="shortcut icon" href="/assets/images/favicon.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Noise Background Image Generator</title>
+    <meta name="description" content="PHP-Noise is a free and open source generator for noise background images. Choose a color, download the image or copy it as base64.">
+    <meta name="author" content="RundesBalli">
     <meta name="theme-color" content="#333333">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/noise.js" defer></script>
   </head>
   <body>
-    <div class="wrapper">
+    <main>
       <h1>Noise Background Image Generator</h1>
-      <div class="row center">
-        <div class="col-s-12 col-l-12">PHP-Noise is a free and Open Source <span class="italic">«Noise Background Image»</span> generator which allows you to create your very own background images. Fill in the form below to customize the parameters, or leave the fields blank to create a random image.</div>
-      </div>
-      <section>
-        <h2>Parameters</h2>
-        <div class="row">
-          <div class="col-s-12 col-l-6">Red</div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0" max="255" step="1" id="r" placeholder="Red (0-255), default: Random"></div>
+      <p>Create your own noise background image. The result appears as the background of this page.</p>
+
+      <form id="form" action="noise.php" method="get">
+        <fieldset>
+          <legend>Color</legend>
+          <div class="choice">
+            <label><input type="radio" name="color" value="random" checked> Random</label>
+            <label><input type="radio" name="color" value="hex"> HEX</label>
+            <label><input type="radio" name="color" value="rgb"> RGB</label>
+          </div>
+          <fieldset class="fields" id="color-hex" disabled>
+            <legend class="hidden">HEX color</legend>
+            <div>
+              <label for="picker">Color picker</label>
+              <input type="color" id="picker" value="#40828c">
+            </div>
+            <div>
+              <label for="hex">HEX code</label>
+              <input type="text" id="hex" name="hex" value="#40828c" required maxlength="7" pattern="#?([0-9a-fA-F]{6}|[0-9a-fA-F]{3})" title="3 or 6 digits, for example #40828c" autocomplete="off" spellcheck="false">
+            </div>
+          </fieldset>
+          <fieldset class="fields" id="color-rgb" disabled>
+            <legend class="hidden">RGB color</legend>
+            <div>
+              <label for="r">Red <small>0–255</small></label>
+              <input type="number" id="r" name="r" min="0" max="255" placeholder="random">
+            </div>
+            <div>
+              <label for="g">Green <small>0–255</small></label>
+              <input type="number" id="g" name="g" min="0" max="255" placeholder="random">
+            </div>
+            <div>
+              <label for="b">Blue <small>0–255</small></label>
+              <input type="number" id="b" name="b" min="0" max="255" placeholder="random">
+            </div>
+            <div id="rgb-preview" hidden></div>
+          </fieldset>
+        </fieldset>
+
+        <fieldset class="fields">
+          <legend>Tiles</legend>
+          <div>
+            <label for="tiles">Tiles per row <small>1–50</small></label>
+            <input type="number" id="tiles" name="tiles" min="1" max="50" value="50">
+          </div>
+          <div>
+            <label for="tileSize">Tile size in px <small>1–20</small></label>
+            <input type="number" id="tileSize" name="tileSize" min="1" max="20" value="7">
+          </div>
+        </fieldset>
+
+        <fieldset class="fields">
+          <legend>Shades</legend>
+          <div>
+            <label for="multi">Multiplicator <small>0.1–20</small></label>
+            <input type="number" id="multi" name="multi" min="0.1" max="20" step="0.1" value="1.5" aria-describedby="multi-note">
+            <small id="multi-note">Higher values make the noise stronger.</small>
+          </div>
+          <div>
+            <label for="steps">Steps <small>1–50</small></label>
+            <input type="number" id="steps" name="steps" min="1" max="50" value="5" aria-describedby="steps-note">
+            <small id="steps-note">Number of darker and of brighter shades.</small>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="submit">Noise!</button>
+        <p id="error" role="alert"></p>
+        <p class="hidden" id="created" role="status"></p>
+        <noscript><p>The form needs JavaScript. Without it, you can still use the API described below.</p></noscript>
+      </form>
+
+      <section id="result" aria-labelledby="result-title" hidden>
+        <h2 id="result-title">Your image</h2>
+        <div class="image">
+          <img id="image" alt="Preview of the generated noise image">
+          <div>
+            <a class="button" id="download">Download PNG</a>
+            <button type="button" id="copy">Copy base64</button>
+          </div>
         </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6">Green</div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0" max="255" step="1" id="g" placeholder="Green (0-255), default: Random"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6">Blue</div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0" max="255" step="1" id="b" placeholder="Blue (0-255), default: Random"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6">HEX <span class="note">without #</span><br><span class="note">either RGB or HEX, not both</span></div>
-          <div class="col-s-12 col-l-6"><input type="text" id="hex" placeholder="HEX (000000-FFFFFF), default: None, RGB above" pattern="(?:(?:[0-9a-fA-F]{2}){3}|(?:[0-9a-fA-F]){3})"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6">Number of Tiles (1-50)</div>
-          <div class="col-s-12 col-l-6"><input type="number" min="1" max="50" step="1" id="tiles" placeholder="Number of tiles (1-50), default: 50"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6">Tilesize in px (1-20)</div>
-          <div class="col-s-12 col-l-6"><input type="number" min="1" max="20" step="1" id="tileSize" placeholder="Tilesize in px (1-20), default: 7"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6">Borderwidth in px (0-15)</div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0" max="15" step="1" id="borderWidth" placeholder="Borderwidth (grid) in px (0-15), default: 0"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6">Color calculation mode</div>
-          <div class="col-s-12 col-l-6"><input type="radio" id="mode-b" name="mode" value="brightness" checked="checked"><label for="mode-b">Brightness¹ <span class="note">(more shades of your color)</span></label><br><input type="radio" id="mode-a" name="mode" value="around"><label for="mode-a">Around <span class="note">(more colorful)</span></label></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6">¹Brightness multiplicator<br><span class="note">Percentage spacing between colors</span></div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0.1" step="0.1" id="multi" placeholder="Brightness multiplicator (min: 0.1), default: 1.5"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6">¹Brightness steps<br><span class="note">Colors above and below the reference color</span></div>
-          <div class="col-s-12 col-l-6"><input type="number" min="1" max="50" step="1" id="steps" placeholder="Brightness steps (1-50), default: 5"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-0 col-l-6"></div>
-          <div class="col-s-12 col-l-6"><button type="button" id="submit">Noise!</button></div>
-        </div>
+        <label for="base64">Base64 string</label>
+        <textarea id="base64" rows="4" readonly spellcheck="false"></textarea>
+        <p id="status" role="status"></p>
       </section>
-      <section id="download">
-        <h2>Download</h2>
-        <div class="row center">
-          <div class="col-s-12 col-l-12"><a href="#" id="downloadLink" target="_blank">Download!</a></div>
-          <div class="col-s-12 col-l-12"><a href="#" id="downloadLinkImage" target="_blank"><img src="#" id="downloadImage"></a></div>
-          <div class="col-s-12 col-l-12 note">The file is only stored 10 minutes!</div>
-        </div>
-      </section>
-      <section id="base64">
-        <h2>Base64 String</h2>
-        <div class="row center">
-          <div class="col-s-12 col-l-12 code note"><textarea id="base64String"></textarea></div>
-        </div>
-      </section>
-      <section>
-        <h3>API</h3>
-        <div class="row center">
-          <div class="col-s-12 col-l-12 code note">https://php-noise.com/noise.php?r=${r}&g=${g}&b=${b}&tiles=${tiles}&tileSize=${tileSize}&borderWidth=${borderWidth}&mode=${mode}</div>
-          <div class="col-s-12 col-l-12 code note">https://php-noise.com/noise.php?hex=${hex}&base64</div>
-          <div class="col-s-12 col-l-12 note">or provide the <a href="/noise.php?help" target="_blank" class="code">help</a> parameter via <span class="code">GET</span> to see all options</div>
-        </div>
-      </section>
-    </div>
-    <div class="footer">
-      <span>A project by: <a href="https://rundesballi.com/" target="_blank" rel="noopener">RundesBalli.com</a><a href="https://rundesballi.com/imprint" target="_blank" rel="noopener">Imprint</a></span><span>GitHub: <a href="https://github.com/RundesBalli/php-noise" target="_blank" rel="noopener">Script</a><a href="https://github.com/RundesBalli/php-noise.com" target="_blank" rel="noopener">Frontend</a></span>
-    </div>
-    <script type="text/javascript" src="/assets/js/updateBG.js"></script>
+
+      <details>
+        <summary>API documentation</summary>
+        <p>Send a <code>GET</code> request to <code>https://php-noise.com/noise.php</code>. The API is free and needs no key. All parameters are optional.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Values</th><th scope="col">Default</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>hex</code></th><td>3 or 6 digits. The leading <code>#</code> is optional. If you use it, write it as <code>%23</code> in the URL.</td><td>none</td></tr>
+            <tr><th scope="row"><code>r</code>, <code>g</code>, <code>b</code></th><td>0–255 each. Ignored if <code>hex</code> is set.</td><td>random</td></tr>
+            <tr><th scope="row"><code>tiles</code></th><td>1–50 tiles per row and column</td><td>50</td></tr>
+            <tr><th scope="row"><code>tileSize</code></th><td>1–20 pixels</td><td>7</td></tr>
+            <tr><th scope="row"><code>multi</code></th><td>0.1–20, one decimal place. Factor for the brightness spacing between the shades.</td><td>1.5</td></tr>
+            <tr><th scope="row"><code>steps</code></th><td>1–50 shades below and above the color</td><td>5</td></tr>
+          </tbody>
+        </table>
+        <p>Values that are too high are set to the maximum. Other invalid values are replaced by the default, an invalid color by a random one.</p>
+        <h3>Example request</h3>
+        <pre><code>https://php-noise.com/noise.php?hex=40828c&amp;tiles=50&amp;tileSize=7&amp;multi=1.5&amp;steps=5</code></pre>
+        <h3>Response</h3>
+        <pre><code>{
+  "filename": "noise_hex-40828c-t50-tS7-mu1.5-st5_….png",
+  "base64": "data:image/png;base64,iVBORw0KGgo…"
+}</code></pre>
+        <p>The <code>base64</code> value can be used directly as image source. The images are not stored on the server, and every request creates a new one. Save the base64 string yourself if you want to keep the image.</p>
+        <p><a href="noise.php?help" target="_blank" rel="noopener">Help text of the script</a></p>
+      </details>
+    </main>
+
+    <footer>
+      <p>A project by <a href="https://rundesballi.com/">RundesBalli.com</a></p>
+      <!-- If you operate a copy of this website, you have to remove or replace the imprint link. See LICENSE.md. -->
+      <p><a href="https://rundesballi.com/imprint">Imprint</a></p>
+      <p>GitHub: <a href="https://github.com/RundesBalli/php-noise">Script</a>, <a href="https://github.com/RundesBalli/php-noise.com">Website</a></p>
+    </footer>
   </body>
 </html>
