@@ -1,86 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Noise Background Image Generator</title>
     <meta charset="utf-8">
-    <meta name="description" content="PHP-Noise is a free and Open Source «Noise Background Image» generator which allows you to create your very own background images."/>
-    <meta name="robots" content="index, follow"/>
-    <meta name="keywords" content="php, noise, image, images, generator, background-image, background, php-gd"/>
-    <meta name="author" content="RundesBalli"/>
-    <meta name="revisit-after" content="3 days"/>
-    <link href="assets/css/style.css" rel="stylesheet">
-    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Noise Background Image Generator</title>
+    <meta name="description" content="PHP-Noise is a free and open source generator for noise background images. Choose a color, download the image or copy it as base64.">
+    <meta name="author" content="RundesBalli">
     <meta name="theme-color" content="#333333">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/noise.js" defer></script>
   </head>
   <body>
-    <div class="wrapper">
+    <main>
       <h1>Noise Background Image Generator</h1>
-      <div class="row center">
-        <div class="col-s-12 col-l-12">PHP-Noise is a free and Open Source <span class="italic">«Noise Background Image»</span> generator which allows you to create your very own background images. Fill in the form below to customize the parameters, or leave the fields blank to create a random image.</div>
-      </div>
+      <p>Create your own noise background image. Empty fields use the value shown in gray. The result appears as the background of this page.</p>
+
       <form id="form" action="noise.php" method="get">
-        <h2>Parameters</h2>
-        <div class="row">
-          <div class="col-s-12 col-l-6">Color</div>
-          <div class="col-s-12 col-l-6"><label><input type="radio" name="color" value="random" checked> Random</label> <label><input type="radio" name="color" value="hex"> HEX</label> <label><input type="radio" name="color" value="rgb"> RGB</label></div>
-        </div>
-        <fieldset id="color-hex" disabled>
-        <div class="row">
-          <div class="col-s-12 col-l-6"><label for="picker">Color picker</label></div>
-          <div class="col-s-12 col-l-6"><input type="color" id="picker" value="#40828c"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6"><label for="hex">HEX</label></div>
-          <div class="col-s-12 col-l-6"><input type="text" id="hex" name="hex" value="#40828c" required pattern="#?([0-9a-fA-F]{6}|[0-9a-fA-F]{3})" title="3 or 6 digits, for example #40828c"></div>
-        </div>
+        <fieldset>
+          <legend>Color</legend>
+          <div class="choice">
+            <label><input type="radio" name="color" value="random" checked> Random</label>
+            <label><input type="radio" name="color" value="hex"> HEX</label>
+            <label><input type="radio" name="color" value="rgb"> RGB</label>
+          </div>
+          <fieldset class="fields" id="color-hex" disabled>
+            <legend class="hidden">HEX color</legend>
+            <div>
+              <label for="picker">Color picker</label>
+              <input type="color" id="picker" value="#40828c">
+            </div>
+            <div>
+              <label for="hex">HEX code</label>
+              <input type="text" id="hex" name="hex" value="#40828c" required maxlength="7" pattern="#?([0-9a-fA-F]{6}|[0-9a-fA-F]{3})" title="3 or 6 digits, for example #40828c" autocomplete="off" spellcheck="false">
+            </div>
+          </fieldset>
+          <fieldset class="fields" id="color-rgb" disabled>
+            <legend class="hidden">RGB color</legend>
+            <div>
+              <label for="r">Red <small>0–255</small></label>
+              <input type="number" id="r" name="r" min="0" max="255" placeholder="random">
+            </div>
+            <div>
+              <label for="g">Green <small>0–255</small></label>
+              <input type="number" id="g" name="g" min="0" max="255" placeholder="random">
+            </div>
+            <div>
+              <label for="b">Blue <small>0–255</small></label>
+              <input type="number" id="b" name="b" min="0" max="255" placeholder="random">
+            </div>
+          </fieldset>
         </fieldset>
-        <fieldset id="color-rgb" disabled>
-        <div class="row">
-          <div class="col-s-12 col-l-6"><label for="r">Red</label></div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0" max="255" step="1" id="r" name="r" placeholder="Red (0-255), default: Random"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6"><label for="g">Green</label></div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0" max="255" step="1" id="g" name="g" placeholder="Green (0-255), default: Random"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6"><label for="b">Blue</label></div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0" max="255" step="1" id="b" name="b" placeholder="Blue (0-255), default: Random"></div>
-        </div>
+
+        <fieldset class="fields">
+          <legend>Tiles</legend>
+          <div>
+            <label for="tiles">Tiles per row <small>1–50</small></label>
+            <input type="number" id="tiles" name="tiles" min="1" max="50" placeholder="50">
+          </div>
+          <div>
+            <label for="tileSize">Tile size in px <small>1–20</small></label>
+            <input type="number" id="tileSize" name="tileSize" min="1" max="20" placeholder="7">
+          </div>
         </fieldset>
-        <div class="row">
-          <div class="col-s-12 col-l-6"><label for="tiles">Number of Tiles (1-50)</label></div>
-          <div class="col-s-12 col-l-6"><input type="number" min="1" max="50" step="1" id="tiles" name="tiles" placeholder="Number of tiles (1-50), default: 50"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6"><label for="tileSize">Tilesize in px (1-20)</label></div>
-          <div class="col-s-12 col-l-6"><input type="number" min="1" max="20" step="1" id="tileSize" name="tileSize" placeholder="Tilesize in px (1-20), default: 7"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6"><label for="multi">Brightness multiplicator</label><br><span class="note">Higher values make the noise stronger</span></div>
-          <div class="col-s-12 col-l-6"><input type="number" min="0.1" max="20" step="0.1" id="multi" name="multi" placeholder="Brightness multiplicator (0.1-20), default: 1.5"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-12 col-l-6"><label for="steps">Brightness steps</label><br><span class="note">Colors above and below the reference color</span></div>
-          <div class="col-s-12 col-l-6"><input type="number" min="1" max="50" step="1" id="steps" name="steps" placeholder="Brightness steps (1-50), default: 5"></div>
-        </div>
-        <div class="row">
-          <div class="col-s-0 col-l-6"></div>
-          <div class="col-s-12 col-l-6"><button type="submit" id="submit">Noise!</button><p id="error" role="alert"></p></div>
-        </div>
+
+        <fieldset class="fields">
+          <legend>Shades</legend>
+          <div>
+            <label for="multi">Multiplicator <small>0.1–20</small></label>
+            <input type="number" id="multi" name="multi" min="0.1" max="20" step="0.1" placeholder="1.5" aria-describedby="multi-note">
+            <small id="multi-note">Higher values make the noise stronger.</small>
+          </div>
+          <div>
+            <label for="steps">Steps <small>1–50</small></label>
+            <input type="number" id="steps" name="steps" min="1" max="50" placeholder="5" aria-describedby="steps-note">
+            <small id="steps-note">Number of darker and of brighter shades.</small>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="submit">Noise!</button>
+        <p id="error" role="alert"></p>
+        <noscript><p>The form needs JavaScript. Without it, you can still use the API described below.</p></noscript>
       </form>
-      <section id="result" hidden>
-        <h2>Download</h2>
-        <div class="row center">
-          <div class="col-s-12 col-l-12"><a id="download">Download PNG</a></div>
-          <div class="col-s-12 col-l-12"><img id="image" alt="Preview of the generated noise image"></div>
+
+      <section id="result" aria-labelledby="result-title" hidden>
+        <h2 id="result-title">Your image</h2>
+        <div class="image">
+          <img id="image" alt="Preview of the generated noise image">
+          <div>
+            <a class="button" id="download">Download PNG</a>
+            <button type="button" id="copy">Copy base64</button>
+          </div>
         </div>
-        <h2>Base64 String</h2>
-        <div class="row center">
-          <div class="col-s-12 col-l-12 code note"><label for="base64">Base64 string</label><textarea id="base64" readonly spellcheck="false"></textarea><button type="button" id="copy">Copy base64</button><p id="status" role="status"></p></div>
-        </div>
+        <label for="base64">Base64 string</label>
+        <textarea id="base64" rows="4" readonly spellcheck="false"></textarea>
+        <p id="status" role="status"></p>
       </section>
+
       <details>
         <summary>API documentation</summary>
         <p>Send a <code>GET</code> request to <code>https://php-noise.com/noise.php</code>. The API is free and needs no key. All parameters are optional.</p>
@@ -108,10 +124,13 @@
         <p>The <code>base64</code> value can be used directly as image source. The images are not stored on the server.</p>
         <p><a href="noise.php?help">Help text of the script</a></p>
       </details>
-    </div>
-    <div class="footer">
-      <span>A project by: <a href="https://rundesballi.com/" target="_blank" rel="noopener">RundesBalli.com</a><a href="https://rundesballi.com/imprint" target="_blank" rel="noopener">Imprint</a></span><span>GitHub: <a href="https://github.com/RundesBalli/php-noise" target="_blank" rel="noopener">Script</a><a href="https://github.com/RundesBalli/php-noise.com" target="_blank" rel="noopener">Frontend</a></span>
-    </div>
-    <script src="assets/js/noise.js"></script>
+    </main>
+
+    <footer>
+      <p>A project by <a href="https://rundesballi.com/">RundesBalli.com</a></p>
+      <!-- If you operate a copy of this website, you have to remove or replace the imprint link. See LICENSE.md. -->
+      <p><a href="https://rundesballi.com/imprint">Imprint</a></p>
+      <p>GitHub: <a href="https://github.com/RundesBalli/php-noise">Script</a>, <a href="https://github.com/RundesBalli/php-noise.com">Website</a></p>
+    </footer>
   </body>
 </html>
