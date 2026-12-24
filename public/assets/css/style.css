@@ -285,12 +285,12 @@ th, td {
 }
 
 code, pre {
-  font: inherit;
+  font-family: monospace;
+  font-size: 15px;
 }
 
 pre {
   margin: 0 0 calc(2 * var(--tile));
-  font-size: 15px;
   padding: 10px;
   background: #eeeeee;
   white-space: pre-wrap;
