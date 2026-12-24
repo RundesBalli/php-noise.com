@@ -13,10 +13,13 @@ Header set Strict-Transport-Security "max-age=31536000" env=HTTPS
   Header set Access-Control-Allow-Origin "*"
 </Files>
 
-# Keep the page for 10 minutes and the images for one hour
+# Keep the page for 10 minutes, the images for one hour and the font for one day
 <FilesMatch "\.(html|js|css)$">
   Header set Cache-Control "max-age=600, public"
 </FilesMatch>
 <FilesMatch "\.png$">
   Header set Cache-Control "max-age=3600, public"
+</FilesMatch>
+<FilesMatch "\.woff2$">
+  Header set Cache-Control "max-age=86400, public"
 </FilesMatch>
