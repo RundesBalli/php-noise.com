@@ -1,3 +1,11 @@
+/* License: see roboto-condensed-license.txt in the fonts directory */
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("../fonts/roboto-condensed.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 /* One tile of the default image is 7px wide. All distances are multiples of it. */
 :root {
   --tile: 7px;
@@ -18,7 +26,7 @@ body {
   margin: 0;
   display: flex;
   flex-direction: column;
-  font: 15px/1.5 Verdana, "DejaVu Sans", Geneva, sans-serif;
+  font: 17px/1.5 "Roboto Condensed", sans-serif;
   color: var(--dark);
   background: var(--dark) url("../images/bg.png");
 }
@@ -40,16 +48,16 @@ h1, h2, h3, legend, summary {
 
 h1 {
   margin: 0 0 calc(2 * var(--tile));
-  font-size: 23px;
+  font-size: 28px;
 }
 
 h2, legend, summary {
-  font-size: 18px;
+  font-size: 21px;
 }
 
 h3 {
   margin: calc(3 * var(--tile)) 0 var(--tile);
-  font-size: 15px;
+  font-size: 17px;
 }
 
 p {
@@ -57,7 +65,7 @@ p {
 }
 
 small {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 /* Hint below a field */
@@ -236,7 +244,9 @@ h2 {
 textarea {
   display: block;
   margin-top: 4px;
-  font: 13px/1.4 monospace;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
   word-break: break-all;
   resize: vertical;
 }
@@ -264,7 +274,7 @@ table {
   width: 100%;
   margin-bottom: calc(2 * var(--tile));
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 th, td {
@@ -275,11 +285,12 @@ th, td {
 }
 
 code, pre {
-  font: 13px/1.5 monospace;
+  font: inherit;
 }
 
 pre {
   margin: 0 0 calc(2 * var(--tile));
+  font-size: 15px;
   padding: 10px;
   background: #eeeeee;
   white-space: pre-wrap;
@@ -298,7 +309,7 @@ footer {
   flex-wrap: wrap;
   justify-content: center;
   gap: 4px calc(4 * var(--tile));
-  font-size: 13px;
+  font-size: 15px;
   color: #ffffff;
   background: rgba(51, 51, 51, 0.85);
 }
@@ -323,7 +334,7 @@ footer :focus-visible {
   }
 
   h1 {
-    font-size: 20px;
+    font-size: 25px;
   }
 
   #color-rgb small {
