@@ -14,13 +14,16 @@ form.color.forEach((radio) => radio.addEventListener('change', showColorFields))
 showColorFields();
 
 /**
+ * Select the content of a field on focus, so that it can be replaced directly.
+ */
+form.querySelectorAll('#hex, [type="number"]').forEach((field) => field.addEventListener('focus', () => field.select()));
+
+/**
  * Keep the color picker and the HEX field in sync. The color picker only accepts 6 digits with a leading hash.
- * The HEX code is selected on focus, so that it can be replaced directly.
  */
 $('picker').addEventListener('input', () => {
   $('hex').value = $('picker').value;
 });
-$('hex').addEventListener('focus', () => $('hex').select());
 $('hex').addEventListener('input', () => {
   if(!$('hex').validity.valid) {
     return;
