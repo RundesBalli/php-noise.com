@@ -5,6 +5,7 @@ IndexIgnore *
 Header set X-Frame-Options DENY
 Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 Header set X-Content-Type-Options nosniff
+Header set Referrer-Policy strict-origin-when-cross-origin
 Header set Strict-Transport-Security "max-age=31536000" env=HTTPS
 
 # Enable CORS
