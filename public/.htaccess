@@ -13,7 +13,10 @@ Header set Strict-Transport-Security "max-age=31536000" env=HTTPS
   Header set Access-Control-Allow-Origin "*"
 </Files>
 
-# Cache Control
-<FilesMatch "\.(jpg|jpeg|png|gif|html|js|css|eot|svg|ttf|woff|woff2)$">
+# Always check for a new version of the page, keep the images for one hour
+<FilesMatch "\.(html|js|css)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.png$">
   Header set Cache-Control "max-age=3600, public"
 </FilesMatch>
