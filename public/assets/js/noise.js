@@ -15,10 +15,12 @@ showColorFields();
 
 /**
  * Keep the color picker and the HEX field in sync. The color picker only accepts 6 digits with a leading hash.
+ * The HEX code is selected on focus, so that it can be replaced directly.
  */
 $('picker').addEventListener('input', () => {
   $('hex').value = $('picker').value;
 });
+$('hex').addEventListener('focus', () => $('hex').select());
 $('hex').addEventListener('input', () => {
   if(!$('hex').validity.valid) {
     return;
