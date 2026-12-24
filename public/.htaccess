@@ -8,8 +8,10 @@ Header set X-Content-Type-Options nosniff
 Header set Referrer-Policy strict-origin-when-cross-origin
 Header set Strict-Transport-Security "max-age=31536000" env=HTTPS
 
-# Enable CORS
-Header set Access-Control-Allow-Origin "*"
+# The API may be used by other websites
+<Files "noise.php">
+  Header set Access-Control-Allow-Origin "*"
+</Files>
 
 # Cache Control
 <FilesMatch "\.(jpg|jpeg|png|gif|html|js|css|eot|svg|ttf|woff|woff2)$">
