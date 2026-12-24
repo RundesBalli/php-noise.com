@@ -199,7 +199,7 @@ button:hover, .button:hover {
   background: #000000;
 }
 
-button:disabled {
+button[aria-disabled] {
   cursor: wait;
   opacity: 0.6;
 }

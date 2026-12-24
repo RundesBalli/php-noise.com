@@ -43,12 +43,16 @@ showRgbPreview();
 
 /**
  * Request the image and show it. The browser only fires this event if all fields are valid.
+ * While an image is loading, the button is marked with aria-disabled. With disabled it would lose the keyboard focus.
  */
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if($('submit').hasAttribute('aria-disabled')) {
+    return;
+  }
   $('error').textContent = '';
   $('status').textContent = '';
-  $('submit').disabled = true;
+  $('submit').setAttribute('aria-disabled', 'true');
 
   try {
     const parameters = new URLSearchParams(new FormData(form));
@@ -69,7 +73,7 @@ form.addEventListener('submit', async (event) => {
     $('error').textContent = 'The image could not be created. Check your connection and try again.';
   }
 
-  $('submit').disabled = false;
+  $('submit').removeAttribute('aria-disabled');
 });
 
 /**
