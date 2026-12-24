@@ -344,6 +344,31 @@ footer :focus-visible {
   }
 }
 
+/* Not enough space for three columns: show each parameter as a block. */
+@media (max-width: 22em) {
+  thead {
+    display: none;
+  }
+
+  tr, tbody th, td {
+    display: block;
+  }
+
+  tr {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody th, td {
+    padding: 0;
+    border: 0;
+  }
+
+  td:last-child::before {
+    content: "Default: ";
+  }
+}
+
 @media (max-width: 18em) {
   #color-rgb, .image {
     grid-template-columns: 1fr;
