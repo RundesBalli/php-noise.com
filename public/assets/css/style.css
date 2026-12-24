@@ -126,6 +126,13 @@ form > fieldset > legend {
   grid-template-columns: repeat(3, 1fr);
 }
 
+/* Shows the entered RGB color as a bar below the fields */
+#rgb-preview {
+  grid-column: 1 / -1;
+  height: calc(3 * var(--tile));
+  border: 1px solid var(--dark);
+}
+
 .choice {
   display: flex;
   flex-wrap: wrap;

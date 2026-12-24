@@ -28,6 +28,20 @@ $('hex').addEventListener('input', () => {
 });
 
 /**
+ * Show the RGB color as a bar as soon as all three values are filled in and valid.
+ */
+const showRgbPreview = () => {
+  const channels = [$('r'), $('g'), $('b')];
+  const complete = channels.every((channel) => channel.value !== '' && channel.validity.valid);
+  $('rgb-preview').hidden = !complete;
+  if(complete) {
+    $('rgb-preview').style.backgroundColor = `rgb(${channels.map((channel) => channel.value).join(', ')})`;
+  }
+};
+$('color-rgb').addEventListener('input', showRgbPreview);
+showRgbPreview();
+
+/**
  * Request the image and show it. The browser only fires this event if all fields are valid.
  */
 form.addEventListener('submit', async (event) => {
