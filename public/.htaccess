@@ -3,7 +3,7 @@ IndexIgnore *
 
 # Add some security headers
 Header set X-Frame-Options DENY
-Header set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 Header set X-Content-Type-Options nosniff
 Header set Strict-Transport-Security "max-age=31536000" env=HTTPS
 
